@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --navy-950: #050e24;
+  --navy-900: #091735;
+  --navy-800: #102652;
+  --gold-400: #f6b84a;
+  --gold-300: #ffd37a;
+  --gold-100: #fff2ce;
+  --glass-border: rgba(255, 211, 122, 0.16);
+  --glass-bg: rgba(7, 20, 48, 0.82);
+  --text-main: #f7f8ff;
+  --text-muted: #bac5dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--navy-950);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-main);
+  background: #07142f;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  text-align: left;
+}
+
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(5, 14, 36, 0.78), rgba(7, 20, 48, 0.52)),
+    url("./assets/BlogVista-background.png") center/cover fixed no-repeat;
+}
+
+.site-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(246, 184, 74, 0.08), transparent 24rem),
+    linear-gradient(180deg, rgba(5, 14, 36, 0.08), rgba(5, 14, 36, 0.7));
+}
+
+.site-main {
+  min-height: calc(100vh - 180px);
+  padding: 1.5rem 0 3.5rem;
+}
+
+.premium-header {
+  background: rgba(5, 14, 36, 0.82);
+  border-bottom: 1px solid rgba(255, 211, 122, 0.14);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.premium-footer {
+  background: rgba(5, 14, 36, 0.92);
+  border-top: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+}
+
+.premium-panel,
+.premium-card,
+.premium-form,
+.premium-post {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(16px);
+}
+
+.premium-card {
+  overflow: hidden;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 211, 122, 0.48);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.34);
+}
+
+.premium-card img {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+}
+
+.premium-panel h1,
+.premium-panel h2,
+.premium-card h2,
+.premium-post h1,
+.premium-post h2,
+.premium-form label {
+  color: var(--text-main);
+}
+
+.premium-panel p,
+.premium-post,
+.premium-post p,
+.premium-post li {
+  color: var(--text-muted);
+}
+
+.premium-nav-button {
+  color: #eef2ff;
+  border: 1px solid transparent;
+  transition: 180ms ease;
+}
+
+.premium-nav-button:hover {
+  color: var(--gold-300);
+  border-color: rgba(255, 211, 122, 0.18);
+  background: rgba(255, 211, 122, 0.08);
+}
+
+.premium-input,
+.premium-select {
+  color: #f8fafc !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.premium-input:focus,
+.premium-select:focus {
+  border-color: var(--gold-400) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 0 0 3px rgba(246, 184, 74, 0.12);
+}
+
+.premium-input::placeholder {
+  color: #91a0bd;
+}
+
+.premium-button {
+  background: linear-gradient(135deg, var(--gold-400), #d98b22) !important;
+  color: #101735 !important;
+  border: 1px solid rgba(255, 222, 150, 0.5);
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(216, 139, 34, 0.18);
+  transition: 180ms ease;
+}
+
+.premium-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.premium-post img {
+  max-height: 520px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.premium-post a {
+  color: var(--gold-300);
+}
+
+.premium-footer h3,
+.premium-footer a,
+.premium-footer p {
+  color: #d4dbea;
+}
+
+.premium-footer h3 {
+  color: #f6b84a;
+}
+
+.premium-panel a {
+  color: var(--gold-300);
+}
+
+.premium-form .toxic,
+.premium-form label {
+  color: #eef2ff;
+}
