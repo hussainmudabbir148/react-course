@@ -44,7 +44,7 @@ export default function PostForm({ post }) {
                     ...data,
                     slug,
                     featuredImage: file ? file.$id : undefined,
-                });
+                }, userData.$id);
 
                 if (dbPost) {
                     navigate(`/post/${dbPost.slug || dbPost.$id}`);

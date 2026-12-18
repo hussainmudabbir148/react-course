@@ -23,7 +23,7 @@ function Home() {
                             <h1 className="text-3xl sm:text-4xl font-bold">
                                 Read. Learn. Be Inspired.
                             </h1>
-                            <p className="mt-4 text-slate-300">Sign in to discover premium stories and thoughtful ideas.</p>
+                            <p className="mt-4 text-slate-300">Published stories and thoughtful ideas will appear here.</p>
                         </div>
                     </div>
                 </Container>

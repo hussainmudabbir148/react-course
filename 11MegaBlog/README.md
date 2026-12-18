@@ -13,6 +13,10 @@ Post slugs are stored separately from Appwrite document IDs, so they can be long
 
 The `content` attribute must also be sized for the rich-text body rather than left at 255 characters.
 
+## Public post access
+
+Enable **Document Security** on the Appwrite posts collection so the per-document permissions set by the app are enforced. Active posts are readable by anyone; inactive posts remain readable only by their author. Only the author is granted update and delete permissions. Existing documents created before these permissions were added need their permissions updated in Appwrite (or through a trusted migration) to make them publicly readable.
+
 ## React Compiler
 
 The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).

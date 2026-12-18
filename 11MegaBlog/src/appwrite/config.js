@@ -4,6 +4,13 @@ import { Client, ID, Databases, Storage, Query, Permission, Role } from "appwrit
 const POST_SLUG_PATTERN = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,254}$/;
 const POST_SLUG_ERROR = "Post slug must start with a letter or number and contain no more than 255 letters, numbers, or hyphens.";
 
+const getPostPermissions = (status, userId) => [
+    Permission.read(Role.user(userId)),
+    ...(status === "active" ? [Permission.read(Role.any())] : []),
+    Permission.update(Role.user(userId)),
+    Permission.delete(Role.user(userId)),
+];
+
 export class Service{
     client = new Client();
     databases;
@@ -34,7 +41,8 @@ export class Service{
                     featuredImage,
                     status,
                     userId,
-                }
+                },
+                getPostPermissions(status, userId)
             )
         } catch (error) {
             console.error("Appwrite service :: createPost :: error", error);
@@ -42,7 +50,7 @@ export class Service{
         }
     }
 
-    async updatePost(documentId, {title, slug, content, featuredImage, status}){
+    async updatePost(documentId, {title, slug, content, featuredImage, status}, userId){
         if (!POST_SLUG_PATTERN.test(slug)) {
             throw new Error(POST_SLUG_ERROR);
         }
@@ -59,7 +67,8 @@ export class Service{
                     featuredImage,
                     status,
 
-                }
+                },
+                getPostPermissions(status, userId)
             )
         } catch (error) {
             console.error("Appwrite service :: updatePost :: error", error);
