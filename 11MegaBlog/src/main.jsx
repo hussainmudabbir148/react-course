@@ -16,6 +16,7 @@ import EditPost from "./pages/EditPost";
 import Post from "./pages/Post";
 
 import AllPosts from "./pages/AllPosts";
+import MyPosts from "./pages/MyPosts";
 
 const router = createBrowserRouter([
   {
@@ -45,6 +46,14 @@ const router = createBrowserRouter([
         {
             path: "/all-posts",
             element: <AllPosts />,
+        },
+        {
+            path: "/my-posts",
+            element: (
+                <AuthLayout authentication>
+                    <MyPosts />
+                </AuthLayout>
+            ),
         },
         {
             path: "/add-post",

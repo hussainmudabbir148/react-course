@@ -139,6 +139,10 @@ export class Service{
         }
     }
 
+    getUserPosts(userId){
+        return this.getPosts([Query.equal("userId", userId)])
+    }
+
     // file upload service
 
     async uploadFile(file){
